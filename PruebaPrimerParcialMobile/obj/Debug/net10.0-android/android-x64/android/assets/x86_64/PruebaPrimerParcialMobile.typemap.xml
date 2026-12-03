@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="PruebaPrimerParcialMobile" mvid="4d943741009348a8967f91e16645d6c5">
+  <java-to-managed>
+    <entry java-name="crc64b018b88529bf0f1c/MainActivity" managed-name="PruebaPrimerParcialMobile.MainActivity, PruebaPrimerParcialMobile" managed-type-token-id="33554441" />
+    <entry java-name="crc64b018b88529bf0f1c/MainApplication" managed-name="PruebaPrimerParcialMobile.MainApplication, PruebaPrimerParcialMobile" managed-type-token-id="33554442" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc64b018b88529bf0f1c/MainActivity" managed-name="PruebaPrimerParcialMobile.MainActivity, PruebaPrimerParcialMobile" managed-type-token-id="33554441" />
+    <entry java-name="crc64b018b88529bf0f1c/MainApplication" managed-name="PruebaPrimerParcialMobile.MainApplication, PruebaPrimerParcialMobile" managed-type-token-id="33554442" />
+  </managed-to-java>
+</api>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PruebaPrimerParcialMobile.Views.ProductoFormPage"
+             x:DataType="ContentPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <VerticalStackLayout x:Name="SugerenciasPanel" Spacing="6">
+                <Label x:Name="SugerenciasTitulo" FontAttributes="Bold" />
+                <VerticalStackLayout x:Name="SugerenciasContenedor" Spacing="6" />
+                <BoxView HeightRequest="1" Color="#DDDDDD" Margin="0,6,0,0" />
+            </VerticalStackLayout>
+
+            <Label Text="Nombre del producto" FontAttributes="Bold" />
+            <Entry x:Name="NombreEntry" Placeholder="Ej: Leche" MaxLength="100" />
+
+            <Label Text="Cantidad" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Entry x:Name="CantidadEntry" Keyboard="Numeric" Text="1"
+                       TextChanged="OnCantidadTextChanged" />
+                <Stepper x:Name="CantidadStepper" Grid.Column="1" Minimum="1" Maximum="9999"
+                         Increment="1" Value="1" ValueChanged="OnStepperValueChanged" />
+            </Grid>
+
+            <Label Text="Precio unitario ($)" FontAttributes="Bold" />
+            <Entry x:Name="PrecioEntry" Keyboard="Numeric" Placeholder="0.00"
+                   TextChanged="OnPrecioTextChanged" />
+
+            <Label Text="Prioridad" FontAttributes="Bold" />
+            <Picker x:Name="PrioridadPicker" Title="¿Qué tan necesario es?" />
+
+            <HorizontalStackLayout Spacing="6">
+                <CheckBox x:Name="CompradoCheck" Color="#512BD4" />
+                <Label Text="Comprado" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="SubtotalLabel" FontSize="18" FontAttributes="Bold"
+                   HorizontalOptions="End" />
+
+            <Button Text="Guardar" Clicked="OnGuardarClicked" BackgroundColor="#512BD4" TextColor="White" />
+            <Button Text="Cancelar" Clicked="OnCancelarClicked" BackgroundColor="Gray" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

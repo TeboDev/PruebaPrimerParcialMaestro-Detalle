@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PruebaPrimerParcialMobile.Models"
+             x:Class="PruebaPrimerParcialMobile.Views.ListasPage"
+             x:DataType="ContentPage"
+             Title="Mis listas">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Lista" Clicked="OnAgregarListaClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*,Auto" Padding="12">
+        <CollectionView x:Name="ListasCollection"
+                        SelectionMode="Single"
+                        SelectionChanged="OnListaSeleccionada">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" Spacing="8" Padding="30">
+                    <Label Text="No hay listas todavía"
+                           FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Toca &quot;+ Lista&quot; para crear una."
+                           TextColor="Gray" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Lista">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Editar" BackgroundColor="#2196F3"
+                                           Invoked="OnEditarListaInvoked" />
+                                <SwipeItem Text="Eliminar" BackgroundColor="#E53935"
+                                           Invoked="OnEliminarListaInvoked" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border Padding="14" StrokeShape="RoundRectangle 10"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
+                                Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#444444}">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="2">
+                                <Label Text="{Binding Nombre}" FontSize="18" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="{Binding Total, StringFormat='${0:N2}'}"
+                                       FontSize="18" FontAttributes="Bold" TextColor="#512BD4" />
+
+                                <Label Grid.Row="1" Text="{Binding TipoTexto}" FontSize="13" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Resumen}"
+                                       FontSize="13" TextColor="Gray" />
+
+                                <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Margin="0,6,0,0"
+                                             Progress="{Binding ProgresoPresupuesto}"
+                                             ProgressColor="{Binding ColorPresupuesto}"
+                                             IsVisible="{Binding TienePresupuesto}" />
+                                <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding TextoPresupuesto}"
+                                       FontSize="12" TextColor="{Binding ColorPresupuesto}" />
+
+                                <Label Grid.Row="4" Text="{Binding FechaCreacion, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                       FontSize="11" TextColor="Gray" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="1" Text="Desliza una lista a la izquierda para editar o eliminar."
+               FontSize="12" TextColor="Gray" HorizontalOptions="Center" Margin="0,8,0,0" />
+    </Grid>
+</ContentPage>

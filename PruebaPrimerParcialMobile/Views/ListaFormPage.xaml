@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PruebaPrimerParcialMobile.Views.ListaFormPage"
+             x:DataType="ContentPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Nombre de la lista" FontAttributes="Bold" />
+            <Entry x:Name="NombreEntry" Placeholder="Ej: Compras de la semana" MaxLength="100" />
+
+            <Label Text="Tipo de lista" FontAttributes="Bold" />
+            <Picker x:Name="TipoPicker" Title="Elige un tipo"
+                    SelectedIndexChanged="OnTipoCambiado" />
+            <Label x:Name="CategoriasLabel" FontSize="13" TextColor="Gray" />
+
+            <Label Text="Presupuesto máximo ($)" FontAttributes="Bold" />
+            <Entry x:Name="PresupuestoEntry" Keyboard="Numeric" Placeholder="Opcional, ej: 50.00" />
+            <Label Text="Déjalo vacío si no quieres controlar el gasto."
+                   FontSize="12" TextColor="Gray" />
+
+            <Button Text="Guardar" Clicked="OnGuardarClicked" BackgroundColor="#512BD4" TextColor="White" />
+            <Button Text="Cancelar" Clicked="OnCancelarClicked" BackgroundColor="Gray" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
